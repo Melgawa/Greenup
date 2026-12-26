@@ -2,7 +2,7 @@
 
 Intégration **en lecture seule** de la borne de recharge Legrand Green'up Home, via le compte Netatmo utilisé par l'application Home + Control. Elle s'installe à côté de l'intégration Netatmo officielle, sans la modifier.
 
-> **État : version 0.1.0, pas encore essayée sur une vraie borne.** Les tests utilisent des réponses simulées, d'après les champs décrits dans [pyatmo](https://github.com/jabesq-org/pyatmo).
+> **État : version 0.1.1.** Les unités et les codes d'état ont été relevés sur une vraie borne (firmware 94) au début d'une charge. Les champs viennent de [pyatmo](https://github.com/jabesq-org/pyatmo).
 
 ## Installation
 
@@ -31,10 +31,11 @@ L'intégration n'est créée que si une borne est visible. Sinon, le message ind
 
 | Entité | Remarque |
 |---|---|
-| État | disponible, en attente, en charge, terminée, erreur |
+| État | disponible, en attente, en charge ; inconnu pour les codes 2 et 3, pas encore observés |
+| Code d'état (brut) | diagnostic : 0 disponible, 1 en attente, 4 en charge |
 | Puissance | W |
 | Énergie de la charge | kWh, repart de zéro à chaque charge |
-| Durée de la charge (brute) | sans unité : secondes ou minutes, à vérifier sur une vraie charge |
+| Durée de la charge | minutes |
 | Code d'erreur | diagnostic |
 | En charge | binaire |
 | Connectivité | borne joignable par le cloud |

@@ -19,4 +19,8 @@ CHARGER_TYPE = "NLEVSE"
 STATUS_INTERVAL = timedelta(seconds=60)
 TOPOLOGY_INTERVAL = timedelta(hours=1)
 
+# Codes observed on a real station (firmware 94). Codes 2 and 3 have not been
+# seen yet, so they are reported as unknown rather than guessed. pyatmo maps 4
+# to "error", but the station sends it while charging with error code 0.
+STATUS_CODES = {0: "available", 1: "waiting", 4: "charging"}
 CHARGER_STATUSES = ("available", "waiting", "charging", "finished", "error")

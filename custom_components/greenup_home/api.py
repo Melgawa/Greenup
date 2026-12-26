@@ -6,7 +6,7 @@ from typing import Any
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
-from .const import API_BASE_URL, CHARGER_STATUSES, CHARGER_TYPE
+from .const import API_BASE_URL, CHARGER_STATUSES, CHARGER_TYPE, STATUS_CODES
 
 # https://dev.netatmo.com/apidocumentation/general#status-ok
 INVALID_TOKEN_CODES = {1, 2, 3}
@@ -42,17 +42,19 @@ class Charger:
     def status(self) -> str | None:
         """Return the charging status, None when missing or not known."""
         value = self.raw.get("charging_station_status")
-        if isinstance(value, int) and 0 <= value < len(CHARGER_STATUSES):
-            return CHARGER_STATUSES[value]
+        if isinstance(value, int):
+            return STATUS_CODES.get(value)
         return value if value in CHARGER_STATUSES else None
 
     @property
     def power(self) -> float | None:
-        """Return the instantaneous power in W."""
-        power = self.raw.get("power")
-        if power is None:
-            power = self.raw.get("current_charge_instant_consumption")
-        return power
+        """Return the instantaneous power in W.
+
+        The API sends hundredths of a watt: 669180 on average over a minute in
+        which the energy counter rose by 111 Wh, which is 6.69 kW.
+        """
+        value = self.raw.get("current_charge_instant_consumption")
+        return None if value is None else value / 100
 
 
 @dataclass(slots=True)

@@ -45,9 +45,9 @@ async def test_entities(hass, entry, aioclient_mock):
 
     assert entry.state is ConfigEntryState.LOADED
     assert state(hass, "sensor", "status").state == "charging"
-    assert state(hass, "sensor", "power").state == "3700"
-    assert state(hass, "sensor", "session_energy").state == "7.4"
-    assert state(hass, "sensor", "session_duration").state == "120"
+    assert state(hass, "sensor", "power").state == "6802.06"
+    assert state(hass, "sensor", "session_energy").state == "0.208"
+    assert state(hass, "sensor", "session_duration").state == "1"
     assert state(hass, "sensor", "error_code").state == "0"
     assert state(hass, "binary_sensor", "charging").state == "on"
     assert state(hass, "binary_sensor", "reachable").state == "on"
@@ -80,10 +80,10 @@ async def test_api_failure_then_recovery(hass, entry, aioclient_mock):
     assert state(hass, "sensor", "power").state == "unavailable"
 
     aioclient_mock.clear_requests()
-    aioclient_mock.get(HOMESTATUS, json=homestatus(charging_station_status=3))
+    aioclient_mock.get(HOMESTATUS, json=homestatus(charging_station_status=1))
     await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
-    assert state(hass, "sensor", "status").state == "finished"
+    assert state(hass, "sensor", "status").state == "waiting"
     assert state(hass, "binary_sensor", "charging").state == "off"
 
 
@@ -143,22 +143,24 @@ async def test_diagnostics(hass, entry, aioclient_mock):
     aioclient_mock.get(HOMESTATUS, json=homestatus())
     await setup(hass, entry)
     result = await async_get_config_entry_diagnostics(hass, entry)
-    assert result["chargers"][0]["raw"]["current_charge_duration"] == 120
+    assert result["chargers"][0]["raw"]["current_charge_duration"] == 1
     assert CHARGER_ID not in str(result)
     assert "access" not in str(result)
 
 
 @pytest.mark.parametrize(
     ("raw", "expected"),
-    [(0, "available"), (4, "error"), ("waiting", "waiting"), (99, None), (None, None)],
+    [
+        (0, "available"),
+        (1, "waiting"),
+        (2, None),
+        (3, None),
+        (4, "charging"),
+        ("finished", "finished"),
+        (None, None),
+    ],
 )
 def test_status(raw, expected):
     """Statuses are mapped, and unknown ones are not guessed."""
     charger = Charger("a", "b", "c", {"charging_station_status": raw})
     assert charger.status == expected
-
-
-def test_power_prefers_explicit_value():
-    """The power field wins, even at zero."""
-    raw = {"power": 0, "current_charge_instant_consumption": 3700}
-    assert Charger("a", "b", "c", raw).power == 0

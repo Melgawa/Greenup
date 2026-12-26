@@ -49,7 +49,7 @@
         "name": "Error code"
       },
       "session_duration": {
-        "name": "Session duration (raw)"
+        "name": "Session duration"
       },
       "session_energy": {
         "name": "Session energy"
@@ -63,6 +63,9 @@
           "finished": "Finished",
           "error": "Error"
         }
+      },
+      "status_code": {
+        "name": "Status code (raw)"
       },
       "wifi_strength": {
         "name": "Wi-Fi signal (raw)"

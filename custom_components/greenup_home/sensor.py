@@ -9,7 +9,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import EntityCategory, UnitOfEnergy, UnitOfPower
+from homeassistant.const import EntityCategory, UnitOfEnergy, UnitOfPower, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
@@ -42,6 +42,7 @@ SENSORS = (
         device_class=SensorDeviceClass.POWER,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfPower.WATT,
+        suggested_display_precision=0,
         value_fn=lambda charger: charger.power,
     ),
     GreenupSensorDescription(
@@ -54,10 +55,11 @@ SENSORS = (
         suggested_display_precision=2,
         value_fn=lambda charger: charger.raw.get("current_total_charge_consumption"),
     ),
-    # No unit: the API does not document whether these are seconds or minutes.
     GreenupSensorDescription(
         key="session_duration",
         translation_key="session_duration",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
         value_fn=lambda charger: charger.raw.get("current_charge_duration"),
     ),
     GreenupSensorDescription(
@@ -65,6 +67,12 @@ SENSORS = (
         translation_key="error_code",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda charger: charger.raw.get("charging_station_error"),
+    ),
+    GreenupSensorDescription(
+        key="status_code",
+        translation_key="status_code",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda charger: charger.raw.get("charging_station_status"),
     ),
     GreenupSensorDescription(
         key="wifi_strength",

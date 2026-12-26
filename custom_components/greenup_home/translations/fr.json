@@ -49,7 +49,7 @@
         "name": "Code d'erreur"
       },
       "session_duration": {
-        "name": "Durée de la charge (brute)"
+        "name": "Durée de la charge"
       },
       "session_energy": {
         "name": "Énergie de la charge"
@@ -63,6 +63,9 @@
           "finished": "Terminée",
           "error": "Erreur"
         }
+      },
+      "status_code": {
+        "name": "Code d'état (brut)"
       },
       "wifi_strength": {
         "name": "Signal Wi-Fi (brut)"
