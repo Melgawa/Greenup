@@ -1,0 +1,72 @@
+{
+  "application_credentials": {
+    "description": "Crée une application sur [dev.netatmo.com]({console_url}) avec le compte utilisé dans Home + Control. Indique `{redirect_url}` comme URI de redirection, puis recopie ici son client ID et son client secret."
+  },
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Choisir la méthode d'authentification"
+      },
+      "reauth_confirm": {
+        "title": "Se reconnecter",
+        "description": "Netatmo a refusé l'autorisation. Reconnecte-toi pour retrouver la borne."
+      }
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré.",
+      "already_in_progress": "La configuration est déjà en cours.",
+      "authorize_url_timeout": "Délai dépassé lors de la création de l'URL d'autorisation.",
+      "cannot_connect": "Impossible de lire le compte Netatmo. Le détail est dans le journal de Home Assistant.",
+      "missing_configuration": "Ajoute d'abord les identifiants de l'application Netatmo.",
+      "missing_credentials": "Cette intégration a besoin des identifiants d'une application Netatmo.",
+      "missing_scope": "Netatmo n'a pas accordé l'autorisation `{scope}`, nécessaire pour lire la borne.",
+      "no_charger": "La connexion fonctionne, mais ce compte ne montre aucune borne. Types de modules trouvés : {types}.",
+      "no_url_available": "Aucune URL disponible. Vérifie les réglages réseau de Home Assistant.",
+      "oauth_error": "Données de jeton invalides.",
+      "oauth_failed": "Erreur lors de l'obtention du jeton d'accès.",
+      "oauth_implementation_unavailable": "Les identifiants Netatmo sont momentanément indisponibles.",
+      "oauth_timeout": "Délai dépassé lors de l'obtention du jeton d'accès.",
+      "oauth_unauthorized": "Netatmo a refusé les identifiants de l'application.",
+      "reauth_successful": "Reconnexion réussie.",
+      "user_rejected_authorize": "Autorisation refusée : {error}",
+      "wrong_account": "Ce n'est pas le compte configuré au départ."
+    },
+    "create_entry": {
+      "default": "Borne trouvée."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "rs485_link": {
+        "name": "Liaison RS485"
+      },
+      "tic_link": {
+        "name": "Liaison Linky (TIC)"
+      }
+    },
+    "sensor": {
+      "error_code": {
+        "name": "Code d'erreur"
+      },
+      "session_duration": {
+        "name": "Durée de la charge (brute)"
+      },
+      "session_energy": {
+        "name": "Énergie de la charge"
+      },
+      "status": {
+        "name": "État",
+        "state": {
+          "available": "Disponible",
+          "waiting": "En attente",
+          "charging": "En charge",
+          "finished": "Terminée",
+          "error": "Erreur"
+        }
+      },
+      "wifi_strength": {
+        "name": "Signal Wi-Fi (brut)"
+      }
+    }
+  }
+}
