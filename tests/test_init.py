@@ -44,7 +44,7 @@ async def test_entities(hass, entry, aioclient_mock):
     await setup(hass, entry)
 
     assert entry.state is ConfigEntryState.LOADED
-    assert state(hass, "sensor", "status").state == "charging"
+    assert state(hass, "sensor", "status").state == "charging_forced"
     assert state(hass, "sensor", "power").state == "6802.06"
     assert state(hass, "sensor", "session_energy").state == "0.208"
     assert state(hass, "sensor", "session_duration").state == "1"
@@ -153,10 +153,11 @@ async def test_diagnostics(hass, entry, aioclient_mock):
     [
         (0, "available"),
         (1, "waiting"),
-        (2, None),
-        (3, None),
-        (4, "charging"),
+        (2, "finished"),
+        (3, "charging"),
+        (4, "charging_forced"),
         ("finished", "finished"),
+        (99, None),
         (None, None),
     ],
 )
@@ -164,3 +165,15 @@ def test_status(raw, expected):
     """Statuses are mapped, and unknown ones are not guessed."""
     charger = Charger("a", "b", "c", {"charging_station_status": raw})
     assert charger.status == expected
+
+
+@pytest.mark.parametrize(
+    ("code", "expected"),
+    [(0, "off"), (1, "off"), (2, "off"), (3, "on"), (4, "on"), (99, "unknown")],
+)
+async def test_charging(hass, entry, aioclient_mock, code, expected):
+    """Scheduled and forced charges both count as charging."""
+    aioclient_mock.get(HOMESDATA, json=homesdata("NLEVSE"))
+    aioclient_mock.get(HOMESTATUS, json=homestatus(charging_station_status=code))
+    await setup(hass, entry)
+    assert state(hass, "binary_sensor", "charging").state == expected

@@ -60,6 +60,7 @@
           "available": "Available",
           "waiting": "Waiting",
           "charging": "Charging",
+          "charging_forced": "Charging (forced)",
           "finished": "Finished",
           "error": "Error"
         }

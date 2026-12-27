@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .api import Charger
+from .const import CHARGING_STATUSES
 from .coordinator import GreenupConfigEntry
 from .entity import GreenupEntity
 
@@ -32,7 +33,7 @@ BINARY_SENSORS = (
         key="charging",
         device_class=BinarySensorDeviceClass.BATTERY_CHARGING,
         value_fn=lambda charger: (
-            None if charger.status is None else charger.status == "charging"
+            None if charger.status is None else charger.status in CHARGING_STATUSES
         ),
     ),
     GreenupBinarySensorDescription(

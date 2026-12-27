@@ -19,8 +19,25 @@ CHARGER_TYPE = "NLEVSE"
 STATUS_INTERVAL = timedelta(seconds=60)
 TOPOLOGY_INTERVAL = timedelta(hours=1)
 
-# Codes observed on a real station (firmware 94). Codes 2 and 3 have not been
-# seen yet, so they are reported as unknown rather than guessed. pyatmo maps 4
-# to "error", but the station sends it while charging with error code 0.
-STATUS_CODES = {0: "available", 1: "waiting", 4: "charging"}
-CHARGER_STATUSES = ("available", "waiting", "charging", "finished", "error")
+# Codes observed on a real station (firmware 94) over a full night. They differ
+# from the ones in pyatmo:
+#   1: plugged in, outside the scheduled hours, 0 W
+#   2: scheduled hours, but the car no longer draws power, 0 W
+#   3: scheduled charge, about 7 kW
+#   4: charge forced by the user, about 6.6 kW
+STATUS_CODES = {
+    0: "available",
+    1: "waiting",
+    2: "finished",
+    3: "charging",
+    4: "charging_forced",
+}
+CHARGER_STATUSES = (
+    "available",
+    "waiting",
+    "charging",
+    "charging_forced",
+    "finished",
+    "error",
+)
+CHARGING_STATUSES = ("charging", "charging_forced")

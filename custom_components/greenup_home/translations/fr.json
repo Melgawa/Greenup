@@ -60,6 +60,7 @@
           "available": "Disponible",
           "waiting": "En attente",
           "charging": "En charge",
+          "charging_forced": "En charge (dérogation)",
           "finished": "Terminée",
           "error": "Erreur"
         }
